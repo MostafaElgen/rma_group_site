@@ -50,6 +50,7 @@ fetch('products.json?v=' + Date.now())
     products = data.products || [];
     select.innerHTML = products.map(p => `<option value="${p.id}">${p.title} (${p.category})</option>`).join('');
     render();
+    buildCarousel();
   })
   .catch(() => { empty.hidden = false; empty.textContent = 'تعذر تحميل الموديلات حاليًا.'; });
 
@@ -75,3 +76,42 @@ document.getElementById('orderForm').onsubmit = async e => {
   msg.textContent = 'تم تجهيز الأوردر ونسخه. هنفتحلك ماسنجر الصفحة، الصق الأوردر هناك وابعت.';
   window.open('https://m.me/ELGEN.E.M', '_blank');
 };
+
+/* Hero carousel: autoplay, arrows, touch/pointer swipe */
+let carIndex = 0, carTimer = null;
+const track = document.getElementById('carouselTrack');
+const dotsBox = document.getElementById('carDots');
+function carGo(i) {
+  if (!products.length) return;
+  carIndex = (i + products.length) % products.length;
+  track.style.transform = `translateX(${carIndex * 100}%)`;
+  dotsBox.querySelectorAll('button').forEach((d, j) => d.classList.toggle('active', j === carIndex));
+}
+function carAuto() { clearInterval(carTimer); carTimer = setInterval(() => carGo(carIndex + 1), 3000); }
+function buildCarousel() {
+  track.innerHTML = products.map(p => `
+    <div class="car-slide"><img src="${p.image || ''}" alt="${p.title}">
+    <div class="car-caption">${p.title}</div></div>`).join('');
+  dotsBox.innerHTML = products.map((_, i) => `<button aria-label="صورة ${i + 1}"></button>`).join('');
+  dotsBox.querySelectorAll('button').forEach((d, i) => d.onclick = () => { carGo(i); carAuto(); });
+  carGo(0); carAuto();
+}
+document.getElementById('carPrev').onclick = () => { carGo(carIndex - 1); carAuto(); };
+document.getElementById('carNext').onclick = () => { carGo(carIndex + 1); carAuto(); };
+let dragX = null;
+const carousel = document.getElementById('carousel');
+carousel.addEventListener('pointerdown', e => { dragX = e.clientX; track.classList.add('dragging'); clearInterval(carTimer); });
+carousel.addEventListener('pointermove', e => {
+  if (dragX === null) return;
+  const dx = e.clientX - dragX;
+  track.style.transform = `translateX(calc(${carIndex * 100}% + ${dx}px))`;
+});
+function endDrag(e) {
+  if (dragX === null) return;
+  const dx = e.clientX - dragX;
+  dragX = null; track.classList.remove('dragging');
+  if (dx > 45) carGo(carIndex + 1); else if (dx < -45) carGo(carIndex - 1); else carGo(carIndex);
+  carAuto();
+}
+carousel.addEventListener('pointerup', endDrag);
+carousel.addEventListener('pointercancel', endDrag);

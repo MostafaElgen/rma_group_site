@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>M&E للملابس الجاهزة | حريمي وأطفالي</title>
-<meta name="description" content="M&E للملابس الجاهزة: حريمي وأطفالي، جملة وقطاعي وجملة مشكل. شاهد الموديلات واطلب أونلاين.">
-<link rel="stylesheet" href="style.css?v=3">
+<title>M&E للملابس الجاهزة | أطفالي بناتي وأولادي</title>
+<meta name="description" content="M&E للملابس الجاهزة: أطفالي بناتي وأولادي، جملة وقطاعي وجملة مشكل. شاهد الموديلات واطلب أونلاين.">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <header class="nav">
@@ -21,22 +21,27 @@
 <section class="hero">
   <div>
     <p class="eyebrow">جملة · قطاعي · جملة مشكل</p>
-    <h1>حريمي وأطفالي<br><span>أحدث الموديلات</span></h1>
+    <h1>أطفالي بناتي وأولادي<br><span>أحدث الموديلات</span></h1>
     <p class="lead">شاهد الموديلات الجديدة أول بأول، واطلب أوردرك ببياناتك وهيوصلك تأكيد من الصفحة.</p>
     <div class="actions">
       <a class="btn" href="#products">شاهد الموديلات</a>
       <a class="btn ghost" href="https://t.me/Readymade_garments" target="_blank" rel="noopener">قناة تيليجرام</a>
     </div>
   </div>
-  <div class="hero-card" aria-hidden="true"><div class="rack"><span></span><span></span><span></span></div><p>M&amp;E</p><small>Ready-Made Garments</small></div>
+  <div class="carousel" id="carousel">
+    <div class="carousel-track" id="carouselTrack"></div>
+    <button class="car-arrow prev" id="carPrev" aria-label="الصورة السابقة">›</button>
+    <button class="car-arrow next" id="carNext" aria-label="الصورة التالية">‹</button>
+    <div class="car-dots" id="carDots"></div>
+  </div>
 </section>
 
 <section id="products" class="section">
   <h2>الموديلات</h2>
   <div class="filters" role="tablist">
     <button class="filter active" data-filter="الكل">الكل</button>
-    <button class="filter" data-filter="حريمي">حريمي</button>
-    <button class="filter" data-filter="أطفالي">أطفالي</button>
+    <button class="filter" data-filter="أطفالي بناتي">أطفالي بناتي</button>
+    <button class="filter" data-filter="أطفالي أولادي">أطفالي أولادي</button>
   </div>
   <div id="grid" class="grid"></div>
   <p id="empty" class="empty" hidden>لا توجد موديلات في هذا القسم حاليًا.</p>
@@ -80,7 +85,7 @@
   </div>
 </div>
 
-<footer>© <span id="year"></span> M&amp;E للملابس الجاهزة — حريمي وأطفالي، جملة وقطاعي وجملة مشكل</footer>
-<script src="script.js?v=3"></script>
+<footer>© <span id="year"></span> M&amp;E للملابس الجاهزة — أطفالي بناتي وأولادي، جملة وقطاعي وجملة مشكل</footer>
+<script src="script.js?v=4"></script>
 </body>
 </html>
