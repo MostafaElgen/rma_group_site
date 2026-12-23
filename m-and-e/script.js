@@ -68,7 +68,8 @@ document.getElementById('orderForm').onsubmit = async e => {
     'المقاس: ' + (f.get('size') || '-'),
     'الكمية: ' + f.get('qty'),
     'ملاحظات: ' + (f.get('notes') || '-'),
-    p && p.link ? 'رابط الموديل: ' + p.link : ''
+    p && p.image ? 'صورة الموديل: ' + p.image : '',
+    p && p.link ? 'رابط منشور الموديل: ' + p.link : ''
   ].join('\n');
   try { await navigator.clipboard.writeText(text); } catch (_) {}
   const msg = document.getElementById('orderMsg');
