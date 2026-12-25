@@ -39,6 +39,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ff
 .fallback{margin-top:6px;font-size:14px;color:#c9c2e0}
 .fallback a{color:#ffd54f}
 .meta{color:#9d94c4;font-size:14px;margin-top:14px}
+.notice{max-width:640px;margin:16px auto 0;background:#2a2113;border:1px solid #8a6d1f;color:#ffe9a8;border-radius:14px;padding:14px 18px;font-size:15px;text-align:right}
 section{padding:44px 0}
 h2{font-size:30px;text-align:center;margin-bottom:8px}
 .sub{text-align:center;color:#c9c2e0;margin-bottom:30px}
@@ -79,7 +80,8 @@ footer{text-align:center;color:#9d94c4;padding:28px 0 40px;font-size:14px;border
 <div class="tag">حاسبة الإضافي والسهر</div>
 <p>سجّل يومك الإضافي وساعات سهرك، والبرنامج يحسب مستحقاتك تلقائيًا. يشتغل من غير نت، ويزامن بياناتك أول ما النت يرجع.</p>
 <button class="dl" id="dl1">⬇ تحميل البرنامج</button>
-<div class="meta">أندرويد 8.0 أو أحدث • النسخة 1.18.0 • حوالي 0.21 ميجابايت • مجاني</div>
+<div class="meta">أندرويد 8.0 أو أحدث • النسخة 1.18.1 • حوالي 0.21 ميجابايت • مجاني</div>
+<p class="notice"><strong>تنبيه مهم لو عندك نسخة أقدم مثبّتة:</strong> النسخة 1.18.1 موقّعة بمفتاح توقيع جديد، فالتثبيت فوق النسخة القديمة مش هيتم. افتح النسخة القديمة الأول وانت متصل بالنت عشان بياناتك تتزامن، وبعدين امسحها، وثبّت 1.18.1 وسجّل دخولك بنفس الإيميل، وبياناتك هترجع زي ما هي.</p>
 <div class="status" id="msg" aria-live="polite"></div>
 <p class="fallback" id="fallback1" hidden>لو التنزيل ما بدأش، جرّب تاني أو افتح <a href="https://github.com/MostafaElgen/rma_group_site/tree/main/onc">مجلد ONC على GitHub</a>.</p>
 </div></div>
@@ -141,10 +143,17 @@ footer{text-align:center;color:#9d94c4;padding:28px 0 40px;font-size:14px;border
 <p class="sub">إجابات سريعة عن أكتر حاجات ممكن تقابلك</p>
 <div class="faq">
 <details><summary>ليه الموبايل بيحذرني وأنا بثبّت البرنامج؟</summary><p>لأن البرنامج بيتنزّل من الصفحة دي مباشرة، مش من Google Play، فأندرويد بيطلب تأكيد قبل التثبيت من المتصفح. وافق على السماح بالتثبيت من المتصفح لما يطلب، وبعدين كمّل التثبيت عادي.</p></details>
-<details><summary>التحديثات بتتم إزاي؟</summary><p>لما تنزل نسخة أحدث، نزّلها من الصفحة دي وثبّتها فوق النسخة اللي عندك على طول، من غير ما تمسح البرنامج، وبياناتك هتفضل زي ما هي.</p></details>
+<details><summary>التحديثات بتتم إزاي؟</summary><p>في العادي لما تنزل نسخة أحدث، نزّلها من الصفحة دي وثبّتها فوق النسخة اللي عندك على طول، وبياناتك هتفضل زي ما هي. لكن التحديث لنسخة 1.18.1 استثناء، لأن مفتاح توقيع التطبيق اتغيّر، فالتثبيت فوق النسخة القديمة مش هيتم: افتح النسخة القديمة الأول وانت متصل بالنت عشان بياناتك تتزامن، وبعدين امسحها، وثبّت 1.18.1 وسجّل دخولك بنفس الإيميل وكلمة السر، وبياناتك المتزامنة هترجع زي ما هي.</p></details>
 <details><summary>لو غيّرت موبايلي، بياناتي هتروح؟</summary><p>لا، ثبّت البرنامج على الموبايل الجديد وسجّل دخولك بنفس الإيميل وكلمة السر، وبياناتك المتزامنة هترجع. بس أي بيانات سجلتها من غير نت ولسه ما اتزامنتش ممكن ما تتنقلش، فاتأكد إن المزامنة تمت قبل ما تغيّر الموبايل.</p></details>
 <details><summary>البرنامج بيشتغل من غير إنترنت؟</summary><p>أيوه، تقدر تسجل الإضافي والسهر وتحسب مستحقاتك من غير نت، والبيانات تتزامن مع حسابك تلقائيًا أول ما النت يرجع.</p></details>
-<details><summary>البرنامج مجاني؟</summary><p>أيوه، ONC مجاني بالكامل. الإصدار الحالي 1.18.0، وحجمه حوالي 0.21 ميجابايت، وبيحتاج أندرويد 8.0 أو أحدث.</p></details>
+<details><summary>البرنامج مجاني؟</summary><p>أيوه، ONC مجاني بالكامل. الإصدار الحالي 1.18.1، وحجمه حوالي 0.21 ميجابايت، وبيحتاج أندرويد 8.0 أو أحدث.</p></details>
+</div></div></section>
+
+<section id="changelog"><div class="wrap">
+<h2>سجل التغييرات</h2>
+<p class="sub">آخر تحديثات البرنامج</p>
+<div class="faq">
+<details open><summary>1.18.1 — 25 ديسمبر 2026</summary><p>تحديث توقيع التطبيق وتحسينات استقرار. لو عندك نسخة أقدم، زامن بياناتك من النسخة القديمة الأول، وبعدين امسحها وثبّت النسخة دي وسجّل دخولك عشان بياناتك ترجع.</p></details>
 </div></div></section>
 
 <section id="download"><div class="wrap">
@@ -152,7 +161,8 @@ footer{text-align:center;color:#9d94c4;padding:28px 0 40px;font-size:14px;border
 <h2>جاهز تبدأ؟</h2>
 <p class="sub">نزّل ONC دلوقتي وخلّي حساب الإضافي والسهر على البرنامج</p>
 <button class="dl" id="dl2">⬇ تحميل ONC للأندرويد</button>
-<div class="meta">النسخة 1.18.0 • أندرويد 8.0 أو أحدث • حوالي 0.21 ميجابايت • مجاني</div>
+<div class="meta">النسخة 1.18.1 • أندرويد 8.0 أو أحدث • حوالي 0.21 ميجابايت • مجاني</div>
+<p class="notice"><strong>تنبيه مهم لو عندك نسخة أقدم مثبّتة:</strong> النسخة 1.18.1 موقّعة بمفتاح توقيع جديد، فالتثبيت فوق النسخة القديمة مش هيتم. افتح النسخة القديمة الأول وانت متصل بالنت عشان بياناتك تتزامن، وبعدين امسحها، وثبّت 1.18.1 وسجّل دخولك بنفس الإيميل، وبياناتك هترجع زي ما هي.</p>
 <div class="status" id="msg2" aria-live="polite"></div>
 <p class="fallback" id="fallback2" hidden>لو التنزيل ما بدأش، جرّب تاني أو افتح <a href="https://github.com/MostafaElgen/rma_group_site/tree/main/onc">مجلد ONC على GitHub</a>.</p>
 </div></div></section>
