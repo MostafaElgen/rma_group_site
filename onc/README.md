@@ -2,4 +2,4 @@
 
 رابط التحميل الثابت: https://mostafaelgen.github.io/rma_group_site/onc/
 
-النسخة الحالية: 1.18.28. ملف `ONC.apk.b64` هو التطبيق مشفرًا Base64، وصفحة `index.html` تجمعه وتنزّله باسم `ONC-<version>.apk`.
+النسخة الحالية: 1.18.29. ملف `ONC.apk.b64` هو التطبيق مشفرًا Base64، وصفحة `index.html` تجمعه وتنزّله باسم `ONC-<version>.apk`.

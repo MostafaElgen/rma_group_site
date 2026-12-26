@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تقرير ONC الشهري</title>
+<meta name="description" content="تقرير شهر من تطبيق ONC — حاسبة الإضافي والسهر">
+<meta name="theme-color" content="#0E9F6E">
+<style>
+  :root{--green:#0E9F6E;--green-dark:#0B7A55;--orange:#F59E0B;--bg:#F4F7F5;--card:#fff;--text:#12211B;--sub:#5B6B63;--border:#DFE9E3}
+  @media (prefers-color-scheme: dark){:root{--bg:#0B1220;--card:#16202F;--text:#EDF4F0;--sub:#9FB3AA;--border:#26344A}}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+  .hero{background:linear-gradient(135deg,var(--green-dark),var(--green));color:#fff;border-radius:26px;padding:22px;box-shadow:0 8px 24px rgba(14,159,110,.25)}
+  .hero .app{font-size:14px;opacity:.9}
+  .hero h1{margin:4px 0 2px;font-size:28px}
+  .hero .range{opacity:.92;font-size:15px}
+  .salary{margin-top:16px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:18px;padding:14px 16px}
+  .salary .label{font-size:14px;opacity:.92}
+  .salary .value{font-size:34px;font-weight:800;direction:ltr;text-align:right}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:16px}
+  .stat .label{color:var(--sub);font-size:14px}
+  .stat .value{font-size:24px;font-weight:800}
+  .stat .value .unit{font-size:14px;font-weight:600;color:var(--sub)}
+  h2{font-size:20px;margin:26px 0 12px}
+  .rec{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:14px 16px;margin-bottom:10px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+  .rec .title{font-weight:700;font-size:16px}
+  .rec .when{color:var(--sub);font-size:13.5px}
+  .rec .side{text-align:left;white-space:nowrap}
+  .rec .amt{font-weight:800;font-size:17px;color:var(--green-dark)}
+  @media (prefers-color-scheme: dark){.rec .amt{color:#3ECF97}}
+  .rec .amt.neg{color:#E05252}
+  .rec .hrs{color:var(--sub);font-size:13px}
+  .empty,.error{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px;text-align:center;color:var(--sub)}
+  footer{margin-top:30px;text-align:center;color:var(--sub);font-size:14px}
+  footer a{color:var(--green);font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<main id="app">
+  <div class="empty">جاري تحميل التقرير…</div>
+</main>
+<footer>
+  التقرير ده اتعمل بتطبيق <a href="./">ONC — حاسبة الإضافي والسهر</a>
+</footer>
+<script>
+(function(){
+  var app=document.getElementById('app');
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function num(n){var v=Number(n)||0;
+    return v.toLocaleString('en-US',{minimumFractionDigits:(v%1?2:0),maximumFractionDigits:2});}
+  function fail(){
+    app.innerHTML='<div class="error"><strong>الرابط مش كامل أو التقرير مش موجود.</strong><br>'+
+      'اتأكد إنك فتحت الرابط كله زي ما وصلك من تطبيق ONC.</div>';
+  }
+  try{
+    var m=/(?:^|[#&])d=([A-Za-z0-9\-_]+)/.exec(location.hash||'');
+    if(!m){fail();return;}
+    var b64=m[1].replace(/-/g,'+').replace(/_/g,'/');
+    while(b64.length%4)b64+='=';
+    var bin=atob(b64),bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    var data=JSON.parse(new TextDecoder('utf-8').decode(bytes));
+    if(!data||typeof data!=='object'){fail();return;}
+    var rows=Array.isArray(data.e)?data.e:[];
+    var html='';
+    html+='<section class="hero"><div class="app">ONC — حاسبة الإضافي والسهر</div>'+
+      '<h1>تقرير '+esc(data.t||'')+'</h1>'+
+      '<div class="range">فترة الشهر: '+esc(data.r||'')+'</div>'+
+      '<div class="salary"><div class="label">الراتب الإجمالي (الأساسي + الإضافي)</div>'+
+      '<div class="value">'+num(data.s)+' <span style="font-size:16px">ج.م</span></div></div></section>';
+    html+='<section class="stats">'+
+      '<div class="stat"><div class="label">إجمالي الساعات المعتمدة</div><div class="value">'+num(data.h)+' <span class="unit">ساعة</span></div></div>'+
+      '<div class="stat"><div class="label">إجمالي الإضافي</div><div class="value">'+num(data.m)+' <span class="unit">ج.م</span></div></div>'+
+      '<div class="stat"><div class="label">عدد التسجيلات</div><div class="value">'+num(data.c)+'</div></div>'+
+      '<div class="stat"><div class="label">السلف</div><div class="value">'+num(data.l)+' <span class="unit">ج.م</span></div></div>'+
+      '</section>';
+    html+='<h2>سجلات الشهر</h2>';
+    if(!rows.length){
+      html+='<div class="empty">مفيش سجلات في الشهر ده.</div>';
+    }else{
+      for(var j=0;j<rows.length;j++){
+        var r=rows[j]||[];
+        var amt=Number(r[4])||0, hrs=Number(r[3])||0;
+        var when=esc(r[1]||'')+(r[2]?' • الساعة '+esc(r[2]):'');
+        html+='<div class="rec"><div><div class="title">'+esc(r[0]||'')+'</div>'+
+          '<div class="when">'+when+'</div></div>'+
+          '<div class="side"><div class="amt'+(amt<0?' neg':'')+'">'+
+          (amt>0?'+':'')+num(amt)+' ج.م</div>'+
+          (hrs?'<div class="hrs">'+num(hrs)+' ساعة معتمدة</div>':'')+
+          '</div></div>';
+      }
+    }
+    app.innerHTML=html;
+    document.title='تقرير ONC — '+(data.t||'');
+  }catch(e){fail();}
+})();
+</script>
+</body>
+</html>
