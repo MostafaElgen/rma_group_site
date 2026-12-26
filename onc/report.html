@@ -27,7 +27,7 @@
   h2{font-size:20px;margin:26px 0 12px}
   .rec{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:14px 16px;margin-bottom:10px;display:flex;justify-content:space-between;gap:12px;align-items:center}
   .rec .title{font-weight:700;font-size:16px}
-  .rec .when{color:var(--sub);font-size:13.5px}
+  .rec .when{color:var(--sub);font-size:13.5px;white-space:pre-line;text-align:right;line-height:1.55}
   .rec .side{text-align:left;white-space:nowrap}
   .rec .amt{font-weight:800;font-size:17px;color:var(--green-dark)}
   @media (prefers-color-scheme: dark){.rec .amt{color:#3ECF97}}
@@ -85,7 +85,7 @@
       for(var j=0;j<rows.length;j++){
         var r=rows[j]||[];
         var amt=Number(r[4])||0, hrs=Number(r[3])||0;
-        var when=esc(r[1]||'')+(r[2]?' • الساعة '+esc(r[2]):'');
+        var when=esc(r[1]||'')+((r[2]&&String(r[1]||'').indexOf('\n')<0)?' • الساعة '+esc(r[2]):'');
         html+='<div class="rec"><div><div class="title">'+esc(r[0]||'')+'</div>'+
           '<div class="when">'+when+'</div></div>'+
           '<div class="side"><div class="amt'+(amt<0?' neg':'')+'">'+
